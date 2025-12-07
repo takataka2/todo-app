@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO アプリ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1 class="app-title">TODO リスト</h1>
+            <p class="app-subtitle">タスクを整理して生産性を向上させましょう</p>
+        </header>
+
+        <main class="main-content">
+            <section class="add-task-section">
+                <form class="add-task-form" id="addTaskForm">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            class="task-input" 
+                            placeholder="新しいタスクを入力..."
+                            maxlength="200"
+                            required
+                        >
+                        <button type="submit" class="add-button" aria-label="タスクを追加">
+                            <span class="add-icon">+</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="tasks-section">
+                <div class="tasks-header">
+                    <h2 class="tasks-title">タスク一覧</h2>
+                    <div class="tasks-stats">
+                        <span class="stats-item">
+                            残り: <span id="remainingTasks">0</span>
+                        </span>
+                        <span class="stats-item">
+                            完了: <span id="completedTasks">0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">すべて</button>
+                    <button class="filter-btn" data-filter="pending">未完了</button>
+                    <button class="filter-btn" data-filter="completed">完了</button>
+                </div>
+
+                <ul class="task-list" id="taskList">
+                    <!-- タスクはJavaScriptで動的に追加されます -->
+                </ul>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📝</div>
+                    <h3>タスクがありません</h3>
+                    <p>上の入力フィールドから新しいタスクを追加しましょう</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-actions">
+                <button class="clear-completed-btn" id="clearCompleted">
+                    完了したタスクをクリア
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
